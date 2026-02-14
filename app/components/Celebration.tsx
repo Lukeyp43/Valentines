@@ -16,16 +16,16 @@ const photos = [
 
 // Decorative stickers positioned around the collage
 const stickers = [
-  { type: "heart", x: "5%", y: "15%", size: 30, rot: -15 },
-  { type: "heart", x: "92%", y: "10%", size: 24, rot: 20 },
-  { type: "heart", x: "48%", y: "5%", size: 22, rot: 10 },
-  { type: "rose", x: "3%", y: "55%", size: 40, rot: -10 },
-  { type: "rose", x: "95%", y: "50%", size: 35, rot: 15 },
-  { type: "heart", x: "10%", y: "88%", size: 28, rot: -20 },
-  { type: "heart", x: "88%", y: "85%", size: 26, rot: 25 },
-  { type: "rose", x: "50%", y: "92%", size: 38, rot: 5 },
-  { type: "heart", x: "30%", y: "50%", size: 20, rot: -5 },
-  { type: "heart", x: "72%", y: "48%", size: 18, rot: 12 },
+  { x: "5%", y: "15%", size: 30, rot: -15 },
+  { x: "92%", y: "10%", size: 24, rot: 20 },
+  { x: "48%", y: "5%", size: 22, rot: 10 },
+  { x: "3%", y: "55%", size: 28, rot: -10 },
+  { x: "95%", y: "50%", size: 26, rot: 15 },
+  { x: "10%", y: "88%", size: 28, rot: -20 },
+  { x: "88%", y: "85%", size: 26, rot: 25 },
+  { x: "50%", y: "92%", size: 24, rot: 5 },
+  { x: "30%", y: "50%", size: 20, rot: -5 },
+  { x: "72%", y: "48%", size: 18, rot: 12 },
 ];
 
 // Floating background hearts
@@ -197,16 +197,7 @@ export default function Celebration() {
                 delay: 1 + i * 0.12,
               }}
             >
-              {s.type === "heart" ? (
-                <MiniHeart size={s.size} color="#fb7185" />
-              ) : (
-                <img
-                  src="/rose.png"
-                  alt=""
-                  style={{ width: s.size, height: s.size }}
-                  className="object-contain"
-                />
-              )}
+              <MiniHeart size={s.size} color="#fb7185" />
             </motion.div>
           ))}
 

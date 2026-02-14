@@ -56,6 +56,7 @@ export default function WordleGame({ onYes }: WordleGameProps) {
   const [noEscaped, setNoEscaped] = useState(false);
   const [noCount, setNoCount] = useState(0);
   const [noHoverReady, setNoHoverReady] = useState(false);
+  const [noActive, setNoActive] = useState(false);
   const noHoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // ── FLIP animation refs ──
@@ -64,7 +65,7 @@ export default function WordleGame({ onYes }: WordleGameProps) {
   const flipDoneRef = useRef(false);
 
   const winRowIdx = guesses.findIndex((g) => g === ANSWER);
-  const fullText = "Will you be my";
+  const fullText = "Sofia, will you be my";
   const isPostWin = phase !== "playing";
 
   // ── When won → proposal after delay ──
@@ -241,6 +242,13 @@ export default function WordleGame({ onYes }: WordleGameProps) {
     setPhase("playing");
   };
 
+  // ── No button is inert for 1 second after appearing ──
+  useEffect(() => {
+    if (!showButtons) return;
+    const t = setTimeout(() => setNoActive(true), 1000);
+    return () => clearTimeout(t);
+  }, [showButtons]);
+
   const moveNoButton = useCallback(() => {
     setNoEscaped(true);
     setNoHoverReady(true);
@@ -297,7 +305,7 @@ export default function WordleGame({ onYes }: WordleGameProps) {
             </motion.p>
           )}
 
-          {/* ── "Will you be my" (only during proposal) ── */}
+          {/* ── "Sofia, will you be my" (only during proposal) ── */}
           {phase === "proposal" && (
             <div className="h-14 md:h-20 mb-2 md:mb-4 flex items-end justify-center">
               {typedText && (
@@ -489,10 +497,10 @@ export default function WordleGame({ onYes }: WordleGameProps) {
                     </motion.button>
 
                     <motion.button
-                      onMouseEnter={startNoTimer}
-                      onMouseLeave={cancelNoTimer}
-                      onTouchStart={startNoTimer}
-                      onClick={() => { if (noEscaped) moveNoButton(); else startNoTimer(); }}
+                      onMouseEnter={noActive ? startNoTimer : undefined}
+                      onMouseLeave={noActive ? cancelNoTimer : undefined}
+                      onTouchStart={noActive ? startNoTimer : undefined}
+                      onClick={noActive ? () => { if (noEscaped) moveNoButton(); else startNoTimer(); } : undefined}
                       className="px-10 py-4 rounded-full text-lg font-semibold cursor-pointer border-2 transition-colors duration-200"
                       style={{
                         background: noEscaped ? "#fee2e2" : "#f3f4f6",

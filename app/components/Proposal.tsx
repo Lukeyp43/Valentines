@@ -18,14 +18,14 @@ export default function Proposal({ onYes }: ProposalProps) {
   const [noEscaped, setNoEscaped] = useState(false);
   const [noCount, setNoCount] = useState(0);
 
-  const fullText = "Will you be my";
+  const fullText = "Sofia, will you be my";
 
   // Animation timeline
   useEffect(() => {
     // Step 1: Show VALENTINE tiles
     const t1 = setTimeout(() => setShowTiles(true), 600);
 
-    // Step 2: Start typing "Will you be my"
+    // Step 2: Start typing "Sofia, will you be my"
     const t2 = setTimeout(() => {
       let idx = 0;
       const interval = setInterval(() => {
@@ -79,7 +79,7 @@ export default function Proposal({ onYes }: ProposalProps) {
       transition={{ duration: 0.8 }}
     >
       <div className="flex flex-col items-center">
-        {/* Typing text: "Will you be my" */}
+        {/* Typing text: "Sofia, will you be my" */}
         <motion.div
           className="mb-4 md:mb-6 h-12 md:h-16 flex items-end justify-center"
           initial={{ opacity: 0 }}
